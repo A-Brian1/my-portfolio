@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Automated Advantage | Revenue & Lifecycle Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE THEME & TYPOGRAPHY --- */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #180f2d; /* Vector Deep Space Purple */
+            color: #F3F4F6; 
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F0820; }
+        ::-webkit-scrollbar-thumb { background: #4A148C; border-radius: 4px; }
+
+        /* --- CHART CONTAINER (Responsive Boundary) --- */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 400px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container { height: 300px; }
+        }
+
+        /* --- CSS FLOWCHART (Replacing Mermaid/SVG) --- */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        .flow-step {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(34, 211, 238, 0.3); /* Cyan border */
+            border-radius: 12px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .flow-step:hover {
+            border-color: #22D3EE;
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        }
+        .flow-step h4 { color: #22D3EE; font-weight: 700; margin-bottom: 0.5rem; }
+        .flow-step p { font-size: 0.875rem; color: #9CA3AF; }
+        
+        .arrow {
+            font-size: 1.5rem;
+            color: #4A148C; /* Vector Purple */
+            font-weight: bold;
+        }
+
+        /* Branching Logic Visualization using CSS Grid */
+        .split-flow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+        }
+        @media (max-width: 640px) {
+            .split-flow { grid-template-columns: 1fr; }
+        }
+
+        /* --- UTILITIES --- */
+        .card {
+            background-color: #2a2144; /* Slightly lighter purple card */
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .highlight-text { color: #22D3EE; font-weight: 600; }
+        .accent-bg { background-color: #4A148C; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. HERO SECTION -->
+    <header class="min-h-[80vh] flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+        <!-- Abstract Background Elements (CSS Circles) -->
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#4A148C] opacity-20 blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#22D3EE] opacity-10 blur-[100px]"></div>
+
+        <div class="relative z-10 max-w-4xl">
+            <div class="inline-block px-4 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-semibold tracking-wide mb-6">
+                AUTOMATED REVENUE & LIFECYCLE MANAGEMENT
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                The Automated <br> <span style="color: #22D3EE;">Advantage</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-10">
+                Scaling businesses in Kenya face a critical bottleneck: <strong>Manual Friction</strong>. 
+                Our solution implements a "Lead-to-Cash" engine that removes human error, accelerates revenue, and maximizes Customer Lifetime Value (LTV).
+            </p>
+            
+            <!-- NEW: DUAL MEDIA CTA BUTTONS -->
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 mb-12">
+                <!-- 1. Video Link (Using Direct Google Drive Download URL) -->
+                <a href="https://drive.google.com/file/d/1d_R_S4ghPlwLz2jVqUcNTprHSRHohiBq/view?usp=drive_link" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white accent-bg hover:bg-[#6A1B9A] transition-colors shadow-lg accent-bg" 
+                   style="background-color: #4A148C;">
+                    ▶️ Watch Lifecycle Demo
+                </a>
+                <!-- 2. Passport Photo Link (Using Direct Google Drive Download URL) -->
+                <a href="https://drive.google.com/file/d/1drgdkDjqo_2pBCMTTwv6-xdrD7maHJCp/view?usp=drive_link
+                   class="inline-flex items-center justify-center px-8 py-3 border-2 border-[#22D3EE] text-base font-medium rounded-md text-[#22D3EE] hover:bg-[#22D3EE]/10 transition-colors shadow-lg">
+                    View Passport Photo
+                </a>
+            </div>
+
+            <!-- Quick Stats Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/5 backdrop-blur rounded-xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-[#CC0000] mb-1">40%</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wide">Operational Cost Reduction</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur rounded-xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-cyan-400 mb-1">Zero</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wide">Manual Data Entry</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur rounded-xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-[#4A148C] mb-1">Instant</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wide">Payment Verification</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. THE SOLUTION ARCHITECTURE (CSS Flowchart) -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">The "Lead-to-Cash" Engine</h2>
+                <p class="text-gray-400 max-w-3xl">
+                    We replace disjointed manual tasks with two synchronized automation scenarios. This ensures no lead is lost and cash is collected instantly.
+                </p>
+            </div>
+
+            <!-- Split Flow Visualizer -->
+            <div class="split-flow">
+                
+                <!-- SCENARIO 1 COLUMN -->
+                <div class="flex flex-col gap-6">
+                    <div class="text-center mb-4">
+                        <span class="bg-[#4A148C] text-white px-3 py-1 rounded text-sm font-bold">SCENARIO 1</span>
+                        <h3 class="text-xl font-bold text-white mt-2">Onboarding & Marketing</h3>
+                    </div>
+                    
+                    <div class="flow-container">
+                        <div class="flow-step">
+                            <h4>Digital Registration</h4>
+                            <p>Customer enters data via clean digital form. Zero manual entry.</p>
+                        </div>
+                        <div class="arrow">&#8595;</div> <!-- Down Arrow -->
+                        <div class="flow-step" style="border-color: #CC0000;">
+                            <h4>Instant Database Log</h4>
+                            <p>Data validated & secured in Airtable CRM immediately.</p>
+                        </div>
+                        <div class="arrow">&#8595;</div>
+                        <div class="flow-step">
+                            <h4>Intelligent Trigger</h4>
+                            <p>Welcome Email sent with targeted Marketing CTA.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENARIO 2 COLUMN -->
+                <div class="flex flex-col gap-6">
+                    <div class="text-center mb-4">
+                        <span class="bg-[#CC0000] text-white px-3 py-1 rounded text-sm font-bold">SCENARIO 2</span>
+                        <h3 class="text-xl font-bold text-white mt-2">Payment & Fulfillment</h3>
+                    </div>
+
+                    <div class="flow-container">
+                        <div class="flow-step">
+                            <h4>Payment Finalization</h4>
+                            <p>Secure link generated. M-Pesa/Card payment detected instantly.</p>
+                        </div>
+                        <div class="arrow">&#8595;</div>
+                        <div class="flow-step" style="border-color: #22D3EE;">
+                            <h4>Cash Conversion</h4>
+                            <p>Money verified. Transaction marked "Closed Won".</p>
+                        </div>
+                        <div class="arrow">&#8595;</div>
+                        <div class="flow-step">
+                            <h4>Digital Fulfillment</h4>
+                            <p>Access codes generated. Service delivered. No delays.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STRATEGIC IMPACT (Plotly.js) -->
+    <section class="py-20 px-4 bg-[#2a2144]/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Impact on Lifetime Value (LTV)</h2>
+                <p class="text-gray-400 max-w-2xl">
+                    Automation doesn't just save time; it fundamentally changes the trajectory of customer value. By engaging early and delivering instantly, we reduce churn and increase LTV.
+                </p>
+            </div>
+
+            <div class="card bg-[#180f2d] border-[#4A148C]">
+                <div id="ltvChart" class="w-full h-[450px]"></div>
+                <!-- Context Note -->
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-400">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-gray-500"></span>
+                        <span><strong>Manual Process:</strong> Slow follow-up leads to high early churn and flat value.</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-[#22D3EE]"></span>
+                        <span><strong>Automated Process:</strong> Instant gratification drives adoption and sustained growth.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OPERATIONAL METRICS (Chart.js) -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Efficiency Chart -->
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-6 border-l-4 border-[#22D3EE] pl-4">Operational Efficiency Gains</h3>
+                <p class="text-gray-400 mb-6 text-sm">
+                    Comparison of task completion times before and after implementing the "Lead-to-Cash" engine.
+                </p>
+                <div class="card">
+                    <div class="chart-container">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Stack Radar -->
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-6 border-l-4 border-[#4A148C] pl-4">Automation Tech Stack</h3>
+                <p class="text-gray-400 mb-6 text-sm">
+                    Mastery of modern, no-code, and API-based tools allows for rapid deployment and flexibility.
+                </p>
+                <div class="card">
+                    <div class="chart-container">
+                        <canvas id="techRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/10 bg-[#0F0820] text-center">
+        <h2 class="text-2xl font-bold text-white mb-6">Ready to Automate Your Revenue?</h2>
+        <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+            Our platform is built for future potential, ready to integrate advanced features like dynamic quoting as you scale.
+        </p>
+        <!-- The button is now an anchor tag linking to the registration page -->
+        <a href="https://www.vectoraifrica.com/register" target="_blank" rel="noopener noreferrer" 
+           class="inline-block px-8 py-4 bg-[#4A148C] text-white font-bold rounded-lg hover:bg-[#6A1B9A] transition-colors cursor-pointer">
+            Build Your Roadmap
+        </a>
+        <p class="mt-8 text-xs text-gray-600">Generated by Vector AIFRICA Analysis • 2025</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. PLOTLY: LTV TRAJECTORY ---
+        // Visualizes the divergence in value over time between manual and automated businesses.
+        const ltvTrace1 = {
+            x: ['Month 1', 'Month 3', 'Month 6', 'Month 12', 'Month 18'],
+            y: [100, 110, 115, 120, 125],
+            type: 'scatter',
+            mode: 'lines+markers',
+            name: 'Manual Process (High Churn)',
+            line: { color: '#6B7280', width: 3, dash: 'dot' }, // Gray dashed
+            marker: { size: 8 }
+        };
+
+        const ltvTrace2 = {
+            x: ['Month 1', 'Month 3', 'Month 6', 'Month 12', 'Month 18'],
+            y: [100, 150, 220, 350, 500],
+            type: 'scatter',
+            mode: 'lines+markers',
+            name: 'Automated Process (High Retention)',
+            line: { color: '#22D3EE', width: 5 }, // Cyan Solid
+            marker: { size: 10, color: '#FFFFFF', line: { color: '#22D3EE', width: 2 } }
+        };
+
+        const ltvLayout = {
+            title: {
+                text: '<b>Customer Lifetime Value Growth</b>',
+                font: { family: 'Space Grotesk', size: 24, color: '#FFFFFF' }
+            },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            xaxis: { 
+                color: '#9CA3AF', 
+                gridcolor: '#374151',
+                title: 'Customer Tenure'
+            },
+            yaxis: { 
+                color: '#9CA3AF', 
+                gridcolor: '#374151',
+                title: 'Value Realized (Relative Index)'
+            },
+            legend: { x: 0.05, y: 1, font: { color: '#E5E7EB' } },
+            margin: { t: 60, b: 60, l: 60, r: 20 }
+        };
+        
+        Plotly.newPlot('ltvChart', [ltvTrace1, ltvTrace2], ltvLayout, { responsive: true, displayModeBar: false });
+
+
+        // --- 2. CHART.JS: EFFICIENCY METRICS ---
+        // Helper for wrapping long labels
+        function wrapLabel(label) {
+            return label.length > 15 ? label.split(' ') : label;
+        }
+
+        const ctxEfficiency = document.getElementById('efficiencyChart').getContext('2d');
+        new Chart(ctxEfficiency, {
+            type: 'bar',
+            data: {
+                labels: ['Lead Response Time', 'Invoice Generation', 'Payment Reconciliation', 'Service Provisioning'],
+                datasets: [
+                    {
+                        label: 'Manual (Mins)',
+                        data: [120, 45, 60, 240],
+                        backgroundColor: '#4B5563', // Gray
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Automated (Mins)',
+                        data: [1, 0.5, 0.5, 2], // Near Instant
+                        backgroundColor: '#CC0000', // Red Accent for drastic speed
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#374151' },
+                        ticks: { color: '#D1D5DB' },
+                        title: { display: true, text: 'Time (Minutes)', color: '#9CA3AF' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#D1D5DB', font: { family: 'Inter' } }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#F3F4F6' } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const item = items[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+        // --- 3. CHART.JS: TECH STACK RADAR ---
+        const ctxRadar = document.getElementById('techRadar').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Make.com (Logic)', 'Airtable (Database)', 'Paystack (Finance)', 'Data Analytics', 'Process Design', 'API Integration'],
+                datasets: [{
+                    label: 'Capability Score',
+                    data: [95, 90, 85, 80, 95, 85],
+                    backgroundColor: 'rgba(74, 20, 140, 0.4)', // Purple transparent
+                    borderColor: '#4A148C',
+                    pointBackgroundColor: '#22D3EE', // Cyan points
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#22D3EE'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#374151' },
+                        grid: { color: '#374151' },
+                        pointLabels: { color: '#E5E7EB', font: { size: 12, family: 'Space Grotesk' } },
+                        ticks: { display: false, backdropColor: 'transparent' },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) { return items[0].label; }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
